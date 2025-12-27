@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="12dp"
+    app:cardBackgroundColor="#2C2C2C"
+    app:cardElevation="2dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="12dp"
+        android:gravity="center_vertical">
+
+        <!-- Play Button -->
+        <ImageButton
+            android:id="@+id/btnPlayAudio"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/ic_media_play"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            app:tint="@android:color/white"
+            android:contentDescription="Play audio" />
+
+        <!-- Visualizer (waveform placeholder) -->
+        <ImageView
+            android:id="@+id/ivVisualizer"
+            android:layout_width="0dp"
+            android:layout_height="32dp"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="12dp"
+            android:src="@drawable/ic_voice"
+            android:scaleType="fitXY"
+            app:tint="@color/text_grey"
+            android:contentDescription="Audio visualizer" />
+
+        <!-- Duration TextView -->
+        <TextView
+            android:id="@+id/tvAudioDuration"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00"
+            android:textSize="14sp"
+            android:textColor="@android:color/white"
+            android:layout_marginEnd="12dp" />
+
+        <!-- Delete Button -->
+        <ImageButton
+            android:id="@+id/btnDeleteAudio"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@drawable/ic_trash"
+            android:scaleType="fitCenter"  android:background="?attr/selectableItemBackgroundBorderless"
+            android:padding="8dp"
+            app:tint="#F44336"
+            android:contentDescription="Delete audio" />
+
+    </LinearLayout>
+
+</androidx.cardview.widget.CardView>
+

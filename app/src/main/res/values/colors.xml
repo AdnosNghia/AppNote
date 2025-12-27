@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Light theme defaults -->
+    <color name="app_background">#FFFFFFFF</color>
+    <color name="card_background">#F6F6F6</color>
+    <color name="primary_orange">#FF9800</color>
+    <!-- 'text_white' is used throughout layouts; on light theme it should be primary text color -->
+    <color name="text_white">#FF000000</color>
+    <color name="text_grey">#6B6B7A</color>
+
+    <!-- Legacy colors (keep for compatibility) -->
+    <color name="black_background">#FFFFFFFF</color>
+    <color name="card_dark_grey">#EDEDED</color>
+    <color name="accent_orange">#FF9800</color>
+</resources>

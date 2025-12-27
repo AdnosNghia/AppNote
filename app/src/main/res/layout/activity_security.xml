@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="@color/black_background">
+
+    <!-- Logo ImageView -->
+    <ImageView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@android:drawable/ic_lock_idle_lock"
+        android:contentDescription="@string/app_name" />
+
+    <!-- Welcome TextView -->
+    <TextView
+        android:id="@+id/tvWelcome"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Welcome"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="@color/text_white"
+        android:layout_marginBottom="20dp" />
+
+    <!-- Name EditText (shown only in Register mode) -->
+    <EditText
+        android:id="@+id/etName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Enter your name"
+        android:textColor="@color/text_white"
+        android:textColorHint="@color/text_grey"
+        android:background="@color/card_dark_grey"
+        android:padding="12dp"
+        android:visibility="gone"
+        android:layout_marginBottom="12dp" />
+
+    <!-- Email EditText -->
+    <EditText
+        android:id="@+id/etEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textEmailAddress"
+        android:hint="Enter your Email"
+        android:textColor="@color/text_white"
+        android:textColorHint="@color/text_grey"
+        android:background="@color/card_dark_grey"
+        android:padding="12dp" />
+
+    <!-- Password EditText -->
+    <EditText
+        android:id="@+id/etPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textPassword"
+        android:hint="Enter Password"
+        android:textColor="@color/text_white"
+        android:textColorHint="@color/text_grey"
+        android:background="@color/card_dark_grey"
+        android:padding="12dp"
+        android:layout_marginTop="12dp" />
+
+    <!-- Confirm Password EditText (shown only in Register mode) -->
+    <EditText
+        android:id="@+id/etConfirmPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:inputType="textPassword"
+        android:hint="Confirm Password"
+        android:textColor="@color/text_white"
+        android:textColorHint="@color/text_grey"
+        android:background="@color/card_dark_grey"
+        android:padding="12dp"
+        android:visibility="gone"
+        android:layout_marginTop="12dp" />
+
+    <!-- Login/Register Button -->
+    <Button
+        android:id="@+id/btnAction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Đăng nhập / Đăng ký"
+        android:backgroundTint="@color/accent_orange"
+        android:textColor="@color/text_white"
+        android:layout_marginTop="24dp" />
+
+    <!-- Toggle between Login and Register -->
+    <TextView
+        android:id="@+id/tvSwitchMode"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Chưa có tài khoản? Đăng ký"
+        android:textColor="@color/accent_orange"
+        android:textSize="14sp"
+        android:layout_marginTop="12dp"
+        android:clickable="true"
+        android:focusable="true" />
+
+    <!-- Forgot Password TextView -->
+    <TextView
+        android:id="@+id/tvForgotPassword"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Quên mật khẩu?"
+        android:textColor="@color/accent_orange"
+        android:gravity="end"
+        android:layout_marginTop="16dp"
+        android:clickable="true"
+        android:focusable="true" />
+
+</LinearLayout>

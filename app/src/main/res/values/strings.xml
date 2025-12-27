@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NoteTest</string>
+    <string name="undo">Hoàn tác</string>
+    <string name="redo">Làm lại</string>
+    <string name="save">Lưu</string>
+    <string name="pencil">Bút chì</string>
+    <string name="marker">Dạ quang</string>
+    <string name="pen">Bút máy</string>
+    <string name="eraser">Tẩy</string>
+    <string name="choose_color">Chọn màu</string>
+
+    <!-- Missing strings referenced elsewhere -->
+    <string name="back">Quay lại</string>
+    <string name="color_palette">Bảng màu</string>
+    <string name="more_options">Thêm</string>
+    <string name="voice_input">Ghi âm</string>
+    <string name="add_image">Thêm ảnh</string>
+    <string name="draw">Vẽ</string>
+    <string name="text_format">Định dạng văn bản</string>
+    <string name="bold">B</string>
+    <string name="italic">I</string>
+    <string name="h1">H1</string>
+    <string name="h2">H2</string>
+    <string name="h3">H3</string>
+    <string name="close_format">Đóng</string>
+    <string name="title_hint">Tiêu đề...</string>
+    <string name="date_placeholder">dd/MM/yyyy</string>
+    <string name="content_hint">Nhập nội dung...</string>
+    <string name="cancel_recording">Hủy ghi</string>
+    <string name="recording_timer_default">00:00</string>
+    <string name="stop_recording">Dừng</string>
+
+    <!-- Added missing strings -->
+    <string name="delete">Xóa</string>
+    <string name="folder">Thư mục</string>
+    <string name="folders_title">Folders</string>
+    <string name="new_folder">New folder</string>
+    <string name="all">Tất cả</string>
+</resources>

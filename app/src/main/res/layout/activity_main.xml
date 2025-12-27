@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/app_background"
+    tools:context=".MainActivity">
+
+    <!-- Main Content Container -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Top Header -->
+        <RelativeLayout
+            android:id="@+id/headerLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:background="@color/app_background">
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/tvMainTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ghi chú"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_white"
+                android:layout_centerVertical="true"
+                android:layout_alignParentStart="true" />
+
+            <!-- Folder Icon (new) -->
+            <ImageView
+                android:id="@+id/ivFolder"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_toStartOf="@id/ivSettings"
+                android:layout_centerVertical="true"
+                android:src="@drawable/folder_24px"
+                android:padding="10dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="@color/text_white"
+                android:contentDescription="@string/folder"
+                android:visibility="visible" />
+
+            <!-- Sort button placed next to folder -->
+            <ImageButton
+                android:id="@+id/ivSort"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_toStartOf="@id/ivFolder"
+                android:layout_centerVertical="true"
+                android:src="@drawable/sort_24px"
+                android:padding="10dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="@color/text_white"
+                android:contentDescription="Sắp xếp" />
+
+            <!-- Settings Icon -->
+            <ImageView
+                android:id="@+id/ivSettings"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:src="@drawable/ic_settings"
+                android:padding="12dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                app:tint="@color/text_white"
+                android:contentDescription="Settings" />
+
+        </RelativeLayout>
+
+        <!-- Content Container: Group 1 (Notes) and Group 2 (Tasks) and Mindmaps -->
+        <FrameLayout
+            android:id="@+id/contentContainer"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- Group: Notes container holding search, chips and notes RecyclerView -->
+            <LinearLayout
+                android:id="@+id/notesContainer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <!-- Search Bar -->
+                <EditText
+                    android:id="@+id/etSearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="48dp"
+                    android:background="@drawable/search_bar_background"
+                    android:hint="Tìm kiếm ghi chú"
+                    android:textColor="@color/text_white"
+                    android:textColorHint="@color/text_grey"
+                    android:textSize="16sp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:drawableStart="@android:drawable/ic_menu_search"
+                    android:drawablePadding="12dp"
+                    android:drawableTint="@color/text_grey"
+                    android:inputType="text"
+                    android:imeOptions="actionSearch" />
+
+                <!-- Filter Chips -->
+                <HorizontalScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:scrollbars="none">
+
+                    <LinearLayout
+                        android:id="@+id/folderChipContainer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp">
+
+                        <!-- Tất cả Chip -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/chipAll"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:layout_marginStart="6dp"
+                            android:text="Tất cả"
+                            android:textColor="@color/text_white"
+                            android:textSize="14sp"
+                            app:backgroundTint="@color/card_background"
+                            app:strokeColor="@color/primary_orange"
+                            app:strokeWidth="1dp"
+                            app:cornerRadius="20dp"
+                            android:layout_marginEnd="8dp"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+                        <!-- Sắp xếp Chip -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSort"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:text="Sắp xếp"
+                            android:textColor="@color/text_grey"
+                            android:textSize="14sp"
+                            app:backgroundTint="@color/card_background"
+                            app:strokeColor="@color/text_grey"
+                            app:strokeWidth="1dp"
+                            app:cornerRadius="20dp"
+                            android:visibility="gone"
+                            style="@style/Widget.MaterialComponents.Button.OutlinedButton" />
+
+                    </LinearLayout>
+
+                </HorizontalScrollView>
+
+                <!-- Notes RecyclerView -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerViewNotes"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:clipToPadding="false"
+                    android:padding="8dp" />
+
+            </LinearLayout>
+
+            <!-- Tasks RecyclerView remains a direct child of the FrameLayout -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerViewTasks"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="8dp"
+                android:clipToPadding="false"
+                android:visibility="gone" />
+
+            <!-- Mindmaps container (embedded from activity_mindmap_list.xml) -->
+            <LinearLayout
+                android:id="@+id/mindmapContainer"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- Mindmap header and create button -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="12dp"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp">
+
+                    <TextView
+                        android:id="@+id/tvMindmapLabelFull"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Sơ đồ đã lưu"
+                        android:textColor="@color/text_white"
+                        android:textSize="18sp" />
+
+                    <ImageButton
+                        android:id="@+id/btnCreateMindmap"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:src="@android:drawable/ic_input_add"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        app:tint="@color/primary_orange"
+                        android:contentDescription="Tạo sơ đồ mới" />
+
+                </LinearLayout>
+
+                <!-- Mindmaps RecyclerView -->
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerViewMindmaps"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="8dp"
+                    android:clipToPadding="false" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+        <!-- Delete Action Bar (initially hidden) - sits above bottom navigation -->
+        <LinearLayout
+            android:id="@+id/layoutDeleteAction"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:padding="8dp"
+            android:visibility="gone"
+            android:background="@android:color/holo_red_dark">
+
+            <TextView
+                android:id="@+id/tvDeleteConfirm"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center_vertical"
+                android:text="Xóa"
+                android:textColor="@color/text_white"
+                android:textSize="16sp"
+                android:paddingStart="16dp" />
+
+            <TextView
+                android:id="@+id/tvDeleteCancel"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:text="Hủy"
+                android:textColor="@color/text_white"
+                android:textSize="16sp"
+                android:paddingEnd="16dp"
+                android:paddingStart="16dp" />
+
+        </LinearLayout>
+
+        <!-- Bottom Navigation -->
+        <LinearLayout
+            android:id="@+id/bottomNavigation"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:orientation="horizontal"
+            android:background="@color/card_background"
+            android:elevation="8dp">
+
+            <!-- Ghi chú Tab -->
+            <LinearLayout
+                android:id="@+id/tabNotes"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="?attr/selectableItemBackground"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:contentDescription="Ghi chú"
+                    android:src="@drawable/ic_notes"
+                    app:tint="@color/text_grey" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="Ghi chú"
+                    android:textColor="@color/text_grey"
+                    android:textSize="12sp" />
+
+            </LinearLayout>
+
+            <!-- Nhiệm vụ Tab -->
+            <LinearLayout
+                android:id="@+id/tabTasks"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_tasks"
+                    app:tint="@color/text_grey"
+                    android:contentDescription="Nhiệm vụ" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nhiệm vụ"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_grey"
+                    android:layout_marginTop="4dp" />
+
+            </LinearLayout>
+
+            <!-- Sơ đồ Tab (new) -->
+            <LinearLayout
+                android:id="@+id/tabMindmaps"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                android:background="?attr/selectableItemBackground">
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:src="@drawable/ic_draw"
+                    app:tint="@color/text_grey"
+                    android:contentDescription="Sơ đồ" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Sơ đồ"
+                    android:textSize="12sp"
+                    android:textColor="@color/text_grey"
+                    android:layout_marginTop="4dp" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Floating Action Button -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabAdd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:src="@android:drawable/ic_input_add"
+        app:backgroundTint="@color/primary_orange"
+        app:tint="@color/text_white"
+        android:contentDescription="Add Note"
+        app:layout_anchor="@id/bottomNavigation"
+        app:layout_anchorGravity="top|end"
+        android:translationY="-30dp"
+        android:translationX="10dp"/>
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/app_background">
+
+    <!-- Background image view (fills the screen and sits behind all content) -->
+    <ImageView
+        android:id="@+id/bgImageView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:adjustViewBounds="true"
+        android:contentDescription="background image"
+        android:visibility="visible"
+        android:src="@null" />
+
+    <!-- Top Toolbar (Header) -->
+    <LinearLayout
+        android:id="@+id/layoutHeader"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_alignParentTop="true"
+        android:orientation="horizontal"
+        android:background="@color/app_background"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp"
+        android:gravity="center_vertical"
+        android:elevation="4dp">
+
+        <!-- Back Button (Left) -->
+        <ImageButton
+            android:id="@+id/btnBack"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="@color/text_white"
+            android:contentDescription="@string/back" />
+
+        <!-- Spacer to push right buttons to the end -->
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Color Button (Right side) -->
+        <ImageButton
+            android:id="@+id/btnColor"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@drawable/ic_background"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="@color/text_grey"
+            android:contentDescription="@string/color_palette" />
+
+        <!-- More Options Button (3 dots - Right side) -->
+        <ImageButton
+            android:id="@+id/btnMore"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@android:drawable/ic_menu_more"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/more_options" />
+
+    </LinearLayout>
+
+    <!-- Bottom Toolbar (Footer) -->
+    <LinearLayout
+        android:id="@+id/layoutFooterMain"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:background="@color/card_background"
+        android:gravity="center"
+        android:elevation="8dp">
+
+        <!-- Microphone Button -->
+        <ImageButton
+            android:id="@+id/btnMic"
+            android:layout_width="0dp"
+            android:layout_height="55dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_mic"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="@color/text_grey"
+            android:contentDescription="@string/voice_input" />
+
+        <!-- Image Button -->
+        <ImageButton
+            android:id="@+id/btnImage"
+            android:layout_width="0dp"
+            android:layout_height="55dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_photo"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="@color/text_grey"
+            android:contentDescription="@string/add_image" />
+
+        <!-- Draw Button -->
+        <ImageButton
+            android:id="@+id/btnDraw"
+            android:layout_width="0dp"
+            android:layout_height="55dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_draw"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="@color/text_grey"
+            android:contentDescription="@string/draw" />
+
+        <!-- Format Button -->
+        <ImageButton
+            android:id="@+id/btnFormat"
+            android:layout_width="0dp"
+            android:layout_height="55dp"
+            android:layout_weight="1"
+            android:src="@drawable/ic_format"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="@color/text_grey"
+            android:contentDescription="@string/text_format" />
+
+    </LinearLayout>
+
+    <!-- Formatting Toolbar (hidden by default) -->
+    <LinearLayout
+        android:id="@+id/layoutFooterFormat"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        android:background="@color/card_background"
+        android:padding="8dp"
+        android:gravity="center_vertical"
+        android:elevation="8dp">
+
+        <!-- Scrollable formatting buttons (takes remaining space) -->
+        <HorizontalScrollView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <Button
+                    android:id="@+id/btnBold"
+                    style="?android:attr/buttonBarButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="@string/bold"
+                    android:textStyle="bold"
+                    android:layout_marginEnd="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:textColor="@color/text_white"
+                    android:fontFamily="sans-serif-black" />
+
+                <Button
+                    android:id="@+id/btnItalic"
+                    style="?android:attr/buttonBarButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="@string/italic"
+                    android:textStyle="italic"
+                    android:layout_marginEnd="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:textColor="@color/text_white" />
+
+                <Button
+                    android:id="@+id/btnH1"
+                    style="?android:attr/buttonBarButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="@string/h1"
+                    android:layout_marginEnd="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:textColor="@color/text_white" />
+
+                <Button
+                    android:id="@+id/btnH2"
+                    style="?android:attr/buttonBarButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="@string/h2"
+                    android:layout_marginEnd="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:textColor="@color/text_white" />
+
+                <Button
+                    android:id="@+id/btnH3"
+                    style="?android:attr/buttonBarButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="@string/h3"
+                    android:layout_marginEnd="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:textColor="@color/text_white" />
+
+            </LinearLayout>
+
+        </HorizontalScrollView>
+
+        <!-- Fixed Close Button on the right -->
+        <ImageButton
+            android:id="@+id/btnCloseFormat"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="@color/text_white"
+            android:contentDescription="@string/close_format" />
+
+    </LinearLayout>
+
+    <!-- Writing Area (Body) - ScrollView between Header and Footer -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/layoutHeader"
+        android:layout_above="@id/layoutFooterMain"
+        android:fillViewport="true"
+        android:scrollbars="vertical">
+
+        <!-- Added id contentContainer so we can dynamically add audio item views below the content EditText -->
+        <LinearLayout
+            android:id="@+id/contentContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:importantForAutofill="no">
+
+            <!-- Title EditText -->
+            <EditText
+                android:id="@+id/etTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/title_hint"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="@color/text_white"
+                android:textColorHint="@color/text_grey"
+                android:background="@android:color/transparent"
+                android:inputType="textCapSentences"
+                android:maxLines="3"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp" />
+
+            <!-- Date TextView -->
+            <TextView
+                android:id="@+id/tvDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:importantForAutofill="no"
+                android:text="@string/date_placeholder"
+                android:textSize="12sp"
+                android:textColor="@color/text_grey"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="12dp" />
+
+            <!-- Content EditText (height set to wrap_content so audio views can be added below) -->
+            <EditText
+                android:id="@+id/etContent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/content_hint"
+                android:textSize="16sp"
+                android:textColor="@color/text_white"
+                android:textColorHint="@color/text_grey"
+                android:background="@android:color/transparent"
+                android:inputType="textMultiLine|textCapSentences"
+                android:gravity="top"
+                android:minHeight="200dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:scrollbars="vertical" />
+
+        </LinearLayout>
+
+    </ScrollView>
+
+    <!-- Recording overlay (hidden by default) positioned above the footer -->
+    <RelativeLayout
+        android:id="@+id/layoutRecording"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:visibility="gone"
+        android:background="#DD000000"
+        android:padding="16dp"
+        android:elevation="16dp">
+
+        <ImageButton
+            android:id="@+id/btnCancelRecording"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="@color/text_white"
+            android:contentDescription="@string/cancel_recording" />
+
+        <TextView
+            android:id="@+id/tvRecordingTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:text="@string/recording_timer_default"
+            android:textColor="@android:color/white"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/btnStopRecording"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:src="@android:drawable/ic_menu_save"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            app:tint="@color/text_white"
+            android:contentDescription="@string/stop_recording" />
+
+    </RelativeLayout>
+
+</RelativeLayout>
